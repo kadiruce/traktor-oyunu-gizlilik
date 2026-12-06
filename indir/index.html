@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traktör Sür — Google Play'den indir</title>
+<meta name="description" content="Traktör sür, tarla sür, hasat yap! Ücretsiz traktör oyunu.">
+<meta property="og:title" content="Traktör Sür 🚜 — Ücretsiz traktör oyunu">
+<meta property="og:description" content="Tarla sür, ekin yeşert, hasat yap! Çamura saplanınca çekici çağır.">
+<meta property="og:image" content="https://kadiruce.github.io/traktor-oyunu-gizlilik/indir/kapak.png">
+<meta property="og:url" content="https://kadiruce.github.io/traktor-oyunu-gizlilik/indir/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --orange: #ff7a1a; --dark: #2e2a26; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+         color: #fff; background: linear-gradient(#ff7a1a, #ffbe3c); display: flex; align-items: center; justify-content: center; text-align: center; }
+  main { width: 100%; max-width: 420px; padding: 32px 16px 40px; }
+  .icon { width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 10px 28px rgba(120,50,0,.35); }
+  h1 { font-size: 2rem; margin: 18px 0 6px; text-shadow: 0 3px 0 rgba(150,70,10,.45); }
+  p.tag { font-size: 1.1rem; margin: 0 0 22px; line-height: 1.45; }
+  .shot { width: 78%; max-width: 300px; border-radius: 22px; border: 6px solid rgba(255,255,255,.9);
+          box-shadow: 0 10px 28px rgba(120,50,0,.35); margin-bottom: 26px; }
+  a.btn { display: block; background: #1b1b1b; color: #fff; text-decoration: none; font-weight: 800;
+          font-size: 1.25rem; padding: 18px 20px; border-radius: 16px; box-shadow: 0 6px 0 rgba(0,0,0,.35); }
+  a.btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,.35); }
+  .free { margin-top: 12px; font-weight: 700; }
+  .hint { margin-top: 22px; font-size: .9rem; opacity: .9; line-height: 1.4; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.png" alt="Traktör Sür">
+  <h1 id="title">Traktör Sür</h1>
+  <p class="tag" id="tag">Tarla sür, ekin yeşert, hasat yap! Çamura saplanınca çekici çağır 🚜</p>
+  <img class="shot" src="kapak.png" alt="">
+  <a class="btn" id="btn" href="https://play.google.com/store/apps/details?id=com.kadiruce.traktor">▶ Google Play'den İndir</a>
+  <div class="free" id="free">Ücretsiz · İnternetsiz de oynanır</div>
+  <div class="hint" id="hint"></div>
+</main>
+<script>
+  // Instagram/Facebook gibi uygulama içi tarayıcılar Android'de play.google.com
+  // linkinden Play Store'a geçemiyor; Android'in "intent" linki ise Play Store
+  // uygulamasını doğrudan açar, açamazsa web sayfasına düşer.
+  var PKG = 'com.kadiruce.traktor';
+  var WEB = 'https://play.google.com/store/apps/details?id=' + PKG;
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat/i.test(ua);
+
+  var T = {
+    tr: ['Tarla sür, ekin yeşert, hasat yap! Çamura saplanınca çekici çağır 🚜', "▶ Google Play'den İndir", 'Ücretsiz · İnternetsiz de oynanır', 'Açılmazsa sağ üstteki ⋯ menüsünden "Tarayıcıda aç"ı seçin.', 'Bu oyun Android içindir.'],
+    en: ['Plow fields, grow crops & harvest! Stuck in the mud? Call the tow tractor 🚜', '▶ Get it on Google Play', 'Free · Plays offline too', 'If it doesn\'t open, tap ⋯ at the top right and choose "Open in browser".', 'This game is for Android.'],
+    de: ['Pflügen, Ernte wachsen lassen, ernten! Festgefahren? Ruf den Abschlepper 🚜', '▶ Jetzt bei Google Play', 'Kostenlos · Auch offline spielbar', 'Öffnet sich nichts? Oben rechts ⋯ → „Im Browser öffnen“.', 'Dieses Spiel ist für Android.'],
+    fr: ['Laboure, fais pousser, récolte ! Embourbé ? Appelle la dépanneuse 🚜', '▶ Disponible sur Google Play', 'Gratuit · Jouable hors ligne', 'Si rien ne s\'ouvre : ⋯ en haut à droite → « Ouvrir dans le navigateur ».', 'Ce jeu est pour Android.'],
+    es: ['¡Ara, cultiva y cosecha! ¿Atascado? ¡Llama a la grúa! 🚜', '▶ Disponible en Google Play', 'Gratis · También sin conexión', 'Si no se abre, toca ⋯ arriba a la derecha → «Abrir en el navegador».', 'Este juego es para Android.'],
+    ar: ['احرث وازرع واحصد! علقت في الوحل؟ اطلب جرار السحب 🚜', '▶ احصل عليه من Google Play', 'مجاني · يعمل بدون إنترنت', 'إذا لم يفتح، اضغط ⋯ في الأعلى واختر «فتح في المتصفح».', 'هذه اللعبة لأجهزة Android.'],
+    ja: ['畑を耕して、作物を育てて、収穫しよう！泥にはまったらけん引トラクターを呼ぼう 🚜', '▶ Google Play で手に入れよう', '無料・オフラインでも遊べる', '開かない場合は右上の ⋯ から「ブラウザで開く」を選んでください。', 'このゲームは Android 用です。'],
+    pt: ['Are, cultive e colha! Atolou? Chame o trator de reboque 🚜', '▶ Disponível no Google Play', 'Grátis · Joga offline também', 'Se não abrir, toque em ⋯ no canto superior → "Abrir no navegador".', 'Este jogo é para Android.'],
+    id: ['Bajak, tanam, dan panen! Terjebak lumpur? Panggil traktor penarik 🚜', '▶ Dapatkan di Google Play', 'Gratis · Bisa dimainkan offline', 'Jika tidak terbuka, ketuk ⋯ di kanan atas → "Buka di browser".', 'Game ini untuk Android.']
+  };
+  var lang = (navigator.language || 'tr').toLowerCase().slice(0, 2);
+  if (lang === 'in') lang = 'id';
+  var t = T[lang] || T.en;
+  if (lang === 'ar') document.documentElement.dir = 'rtl';
+  document.documentElement.lang = T[lang] ? lang : 'en';
+  document.getElementById('tag').textContent = t[0];
+  document.getElementById('btn').textContent = t[1];
+  document.getElementById('free').textContent = t[2];
+
+  var btn = document.getElementById('btn');
+  if (isAndroid) {
+    btn.href = 'intent://details?id=' + PKG +
+      '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
+      encodeURIComponent(WEB) + ';end';
+    if (inApp) document.getElementById('hint').textContent = t[3];
+  } else if (/iPhone|iPad|iPod/i.test(ua)) {
+    document.getElementById('hint').textContent = t[4];
+  }
+</script>
+</body>
+</html>
