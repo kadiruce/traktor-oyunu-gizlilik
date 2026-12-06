@@ -35,8 +35,8 @@
   <img class="icon" src="icon.png" alt="Traktör Sür">
   <h1 id="title">Traktör Sür</h1>
   <p class="tag" id="tag">Tarla sür, ekin yeşert, hasat yap! Çamura saplanınca çekici çağır 🚜</p>
-  <img class="shot" src="kapak.png" alt="">
-  <a class="btn" id="btn" href="https://play.google.com/store/apps/details?id=com.kadiruce.traktor">▶ Google Play'den İndir</a>
+  <img class="shot" id="shot" src="kapak.png" alt="">
+  <a class="btn" id="btn" href="https://play.google.com/store/apps/details?id=com.kadiruce.traktor">▶ Google Play'den Ücretsiz İndir</a>
   <div class="free" id="free">Ücretsiz · İnternetsiz de oynanır</div>
   <div class="hint" id="hint"></div>
 </main>
@@ -51,15 +51,15 @@
   var inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat/i.test(ua);
 
   var T = {
-    tr: ['Tarla sür, ekin yeşert, hasat yap! Çamura saplanınca çekici çağır 🚜', "▶ Google Play'den İndir", 'Ücretsiz · İnternetsiz de oynanır', 'Açılmazsa sağ üstteki ⋯ menüsünden "Tarayıcıda aç"ı seçin.', 'Bu oyun Android içindir.'],
-    en: ['Plow fields, grow crops & harvest! Stuck in the mud? Call the tow tractor 🚜', '▶ Get it on Google Play', 'Free · Plays offline too', 'If it doesn\'t open, tap ⋯ at the top right and choose "Open in browser".', 'This game is for Android.'],
-    de: ['Pflügen, Ernte wachsen lassen, ernten! Festgefahren? Ruf den Abschlepper 🚜', '▶ Jetzt bei Google Play', 'Kostenlos · Auch offline spielbar', 'Öffnet sich nichts? Oben rechts ⋯ → „Im Browser öffnen“.', 'Dieses Spiel ist für Android.'],
-    fr: ['Laboure, fais pousser, récolte ! Embourbé ? Appelle la dépanneuse 🚜', '▶ Disponible sur Google Play', 'Gratuit · Jouable hors ligne', 'Si rien ne s\'ouvre : ⋯ en haut à droite → « Ouvrir dans le navigateur ».', 'Ce jeu est pour Android.'],
-    es: ['¡Ara, cultiva y cosecha! ¿Atascado? ¡Llama a la grúa! 🚜', '▶ Disponible en Google Play', 'Gratis · También sin conexión', 'Si no se abre, toca ⋯ arriba a la derecha → «Abrir en el navegador».', 'Este juego es para Android.'],
-    ar: ['احرث وازرع واحصد! علقت في الوحل؟ اطلب جرار السحب 🚜', '▶ احصل عليه من Google Play', 'مجاني · يعمل بدون إنترنت', 'إذا لم يفتح، اضغط ⋯ في الأعلى واختر «فتح في المتصفح».', 'هذه اللعبة لأجهزة Android.'],
-    ja: ['畑を耕して、作物を育てて、収穫しよう！泥にはまったらけん引トラクターを呼ぼう 🚜', '▶ Google Play で手に入れよう', '無料・オフラインでも遊べる', '開かない場合は右上の ⋯ から「ブラウザで開く」を選んでください。', 'このゲームは Android 用です。'],
-    pt: ['Are, cultive e colha! Atolou? Chame o trator de reboque 🚜', '▶ Disponível no Google Play', 'Grátis · Joga offline também', 'Se não abrir, toque em ⋯ no canto superior → "Abrir no navegador".', 'Este jogo é para Android.'],
-    id: ['Bajak, tanam, dan panen! Terjebak lumpur? Panggil traktor penarik 🚜', '▶ Dapatkan di Google Play', 'Gratis · Bisa dimainkan offline', 'Jika tidak terbuka, ketuk ⋯ di kanan atas → "Buka di browser".', 'Game ini untuk Android.']
+    tr: ['Tarla sür, ekin yeşert, hasat yap! Çamura saplanınca çekici çağır 🚜', "▶ Google Play'den Ücretsiz İndir", 'Ücretsiz · İnternetsiz de oynanır', 'Açılmazsa sağ üstteki ⋯ menüsünden "Tarayıcıda aç"ı seçin.', 'Bu oyun Android içindir.'],
+    en: ['Plow fields, grow crops & harvest! Stuck in the mud? Call the tow tractor 🚜', '▶ Download free on Google Play', 'Free · Plays offline too', 'If it doesn\'t open, tap ⋯ at the top right and choose "Open in browser".', 'This game is for Android.'],
+    de: ['Pflügen, Ernte wachsen lassen, ernten! Festgefahren? Ruf den Abschlepper 🚜', '▶ Kostenlos bei Google Play laden', 'Kostenlos · Auch offline spielbar', 'Öffnet sich nichts? Oben rechts ⋯ → „Im Browser öffnen“.', 'Dieses Spiel ist für Android.'],
+    fr: ['Laboure, fais pousser, récolte ! Embourbé ? Appelle la dépanneuse 🚜', '▶ Télécharger gratuitement sur Google Play', 'Gratuit · Jouable hors ligne', 'Si rien ne s\'ouvre : ⋯ en haut à droite → « Ouvrir dans le navigateur ».', 'Ce jeu est pour Android.'],
+    es: ['¡Ara, cultiva y cosecha! ¿Atascado? ¡Llama a la grúa! 🚜', '▶ Descargar gratis en Google Play', 'Gratis · También sin conexión', 'Si no se abre, toca ⋯ arriba a la derecha → «Abrir en el navegador».', 'Este juego es para Android.'],
+    ar: ['احرث وازرع واحصد! علقت في الوحل؟ اطلب جرار السحب 🚜', '▶ حمّلها مجانًا من Google Play', 'مجاني · يعمل بدون إنترنت', 'إذا لم يفتح، اضغط ⋯ في الأعلى واختر «فتح في المتصفح».', 'هذه اللعبة لأجهزة Android.'],
+    ja: ['畑を耕して、作物を育てて、収穫しよう！泥にはまったらけん引トラクターを呼ぼう 🚜', '▶ Google Play で無料ダウンロード', '無料・オフラインでも遊べる', '開かない場合は右上の ⋯ から「ブラウザで開く」を選んでください。', 'このゲームは Android 用です。'],
+    pt: ['Are, cultive e colha! Atolou? Chame o trator de reboque 🚜', '▶ Baixe grátis no Google Play', 'Grátis · Joga offline também', 'Se não abrir, toque em ⋯ no canto superior → "Abrir no navegador".', 'Este jogo é para Android.'],
+    id: ['Bajak, tanam, dan panen! Terjebak lumpur? Panggil traktor penarik 🚜', '▶ Unduh gratis di Google Play', 'Gratis · Bisa dimainkan offline', 'Jika tidak terbuka, ketuk ⋯ di kanan atas → "Buka di browser".', 'Game ini untuk Android.']
   };
   var lang = (navigator.language || 'tr').toLowerCase().slice(0, 2);
   if (lang === 'in') lang = 'id';
@@ -69,6 +69,7 @@
   document.getElementById('tag').textContent = t[0];
   document.getElementById('btn').textContent = t[1];
   document.getElementById('free').textContent = t[2];
+  document.getElementById('shot').src = 'kapak_' + (T[lang] ? lang : 'en') + '.png';
 
   var btn = document.getElementById('btn');
   if (isAndroid) {
