@@ -65,12 +65,16 @@
   // linkinden Play Store'a geçemiyor; Android'in "intent" linki ise Play Store
   // uygulamasını doğrudan açar, açamazsa web sayfasına düşer.
   var PKG = 'com.kadiruce.traktor';
-  // App Store linki. Boşken mavi düğme "Çok yakında" yazar ve tıklanmaz;
-  // oyun App Store'da yayınlanınca link buraya yazılır, düğme açılır.
-  var IOS_WEB = '';
+  // App Store linki. Oyun orada yayınlanana kadar link 404 verir; bu yüzden sayfa Apple'ın
+  // herkese açık aramasına sorar (itunes.apple.com/lookup): oyun yayındaysa mavi düğme
+  // kendiliğinden açılır, değilse "Çok yakında" yazar. Yayından sonra IOS_ACIK = true yapılır,
+  // böylece sorguya gerek kalmaz.
+  var IOS_ID = '6848572169';
+  var IOS_WEB = 'https://apps.apple.com/app/id' + IOS_ID;
+  var IOS_ACIK = false;
 
   // Diğer oyunlar (sayfanın altındaki liste; boşken bölüm görünmez).
-  // simge: bu klasördeki kare resim. play: Android paket adı. ios: App Store linki.
+  // simge: oyunun mağaza simgesinin kopyası (store/icon/icon_512.png). play: Android paket adı. ios: App Store linki.
   // Olmayan mağazanın satırı yazılmaz, düğmesi de çıkmaz. Örnek:
   //   { ad: { tr: 'Ördek Ailesi', en: 'Duck Family' }, simge: 'ordek.png',
   //     play: 'com.kadiruce.ordek', ios: 'https://apps.apple.com/app/id…' },
@@ -105,15 +109,26 @@
   document.documentElement.lang = T[lang] ? lang : 'en';
   document.getElementById('tag').textContent = t[0];
   document.getElementById('androidText').textContent = t[1];
-  document.getElementById('iosText').textContent = t[IOS_WEB ? 4 : 5];
+  document.getElementById('iosText').textContent = t[5];
   document.getElementById('free').textContent = t[2];
   document.getElementById('shot').src = 'kapak_' + (T[lang] ? lang : 'en') + '.png';
 
   var android = document.getElementById('android');
   var ios = document.getElementById('ios');
-  if (IOS_WEB) {
+  function ipucu() { if (inApp) document.getElementById('hint').textContent = t[3]; }
+  function iosAc() {
     ios.href = IOS_WEB;
     ios.classList.remove('soon');
+    document.getElementById('iosText').textContent = t[4];
+    if (isIOS) ipucu();
+  }
+  if (IOS_ACIK) iosAc();
+  else {
+    window.iosSonuc = function (r) { if (r && r.resultCount > 0) iosAc(); };
+    var sor = document.createElement('script');
+    sor.async = true;
+    sor.src = 'https://itunes.apple.com/lookup?id=' + IOS_ID + '&callback=iosSonuc';
+    document.body.appendChild(sor);
   }
   function playLink(paket) {
     var web = 'https://play.google.com/store/apps/details?id=' + paket;
@@ -124,7 +139,7 @@
   android.href = playLink(PKG);
   // Telefonun kendi mağazası üstte durur.
   if (isIOS) document.getElementById('stores').insertBefore(ios, android);
-  if (inApp && (isAndroid || (isIOS && IOS_WEB))) document.getElementById('hint').textContent = t[3];
+  if (isAndroid) ipucu();
 
   function ekle(anne, etiket, sinif, yazi) {
     var e = document.createElement(etiket);
