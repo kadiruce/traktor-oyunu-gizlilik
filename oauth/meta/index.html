@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reklam Otomasyonu – Facebook sign-in</title>
+<style>body{font-family:system-ui,sans-serif;max-width:36rem;margin:4rem auto;padding:0 1rem;color:#222}</style>
+</head>
+<body>
+<p id="m">Returning to Reklam Otomasyonu on this computer…</p>
+<script>
+// Facebook sign-in return page for the Reklam Otomasyonu tool (runs only on the owner's computer).
+// Meta accepts only https return addresses for live apps, so Facebook returns here and this page
+// passes the sign-in result unchanged to the tool at http://localhost:5080/oauth/meta.
+// Nothing is stored or sent anywhere else. Privacy policy: ../../reklam-otomasyonu/privacy.html
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (!q.has('state') || !(q.has('code') || q.has('error') || q.has('error_description'))) {
+    document.getElementById('m').textContent = 'Nothing to do here. This page is only used when connecting a Facebook Page or Instagram account to the Reklam Otomasyonu tool.';
+    return;
+  }
+  location.replace('http://localhost:5080/oauth/meta' + location.search);
+})();
+</script>
+</body>
+</html>
